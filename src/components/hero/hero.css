@@ -1,0 +1,373 @@
+.mons-hero {
+  --bg: #e6e8ea;
+  --soft: #cbd7d7;
+  --mid: #4d4a4e;
+  --ink: #111012;
+  --red: #e0313f;
+  --panel: #1b1c1f;
+  --k: 1;
+  --s: 1;
+  --fx: 0px;
+  --fy: 0px;
+  --colw: 280px;
+  --clx: 0;
+  --crx: 0;
+  --tagx: 0;
+  font-family: "Sora", "Space Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mons-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  background: var(--bg);
+}
+
+.mons-tex {
+  position: absolute;
+  inset: -24px;
+  opacity: 0.6;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 48% 58% at 50% 46%, transparent 35%, #000 80%);
+  mask-image: radial-gradient(ellipse 48% 58% at 50% 46%, transparent 35%, #000 80%);
+}
+
+.mons-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 0 0;
+  transform: translate(var(--fx), var(--fy)) scale(var(--s));
+  pointer-events: none;
+}
+
+.mons-chev {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  overflow: visible;
+  fill: var(--red);
+  pointer-events: none;
+}
+
+.mons-wm {
+  position: absolute;
+  left: 70px;
+  top: 96px;
+  font-family: "Archivo", sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-size: 326px;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.mons-wm .band {
+  display: block;
+}
+
+.mons-wm .slice {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.mons-glass {
+  position: absolute;
+  background: rgba(232, 234, 236, 0.34);
+  backdrop-filter: blur(11px) saturate(110%);
+  -webkit-backdrop-filter: blur(11px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.mons-glass.g1 {
+  left: 0.07em;
+  top: 0.626em;
+  width: 1.03em;
+  height: 0.26em;
+  border-right: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, #000 80%, transparent);
+}
+
+.mons-glass.g2 {
+  left: 2.975em;
+  top: 0.574em;
+  width: 0.859em;
+  height: 0.49em;
+  clip-path: polygon(0.11em 0, 100% 0, 100% 100%, 0 100%, 0 0.11em);
+}
+
+.mons-glass.g2::after {
+  content: "";
+  position: absolute;
+  right: 0.045em;
+  top: 0.04em;
+  width: 0.028em;
+  height: 0.42em;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.95) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.mons-model {
+  position: absolute;
+  left: 0;
+  top: -28px;
+  width: 1440px;
+  height: 956px;
+  pointer-events: none;
+}
+
+.mons-model img,
+.mons-model canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mons-model canvas {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.mons-model.gl canvas {
+  opacity: 1;
+}
+
+.mons-model.gl img {
+  opacity: 0;
+}
+
+.mons-deco {
+  position: absolute;
+  inset: 0;
+  width: 1440px;
+  height: 900px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mons-tags {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mons-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  background: var(--red);
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: max(11px, calc(11px / var(--s)));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0 0.64em;
+  height: max(21px, calc(22px / var(--s)));
+  white-space: nowrap;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 5px) 0,
+    100% 5px,
+    100% 100%,
+    5px 100%,
+    0 calc(100% - 5px)
+  );
+}
+
+.mons-bracket {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.mons-bracket.tl {
+  border-top: 1px solid var(--mid);
+  border-left: 1px solid var(--mid);
+}
+
+.mons-bracket.br {
+  border-bottom: 1px solid var(--mid);
+  border-right: 1px solid var(--mid);
+}
+
+.mons-card {
+  position: absolute;
+  right: max(16px, calc(42px * var(--k)));
+  bottom: max(16px, calc(67px * var(--k)));
+  width: min(calc(100vw - 32px), max(250px, calc(435px * var(--k))));
+  padding: max(14px, calc(31px * var(--k))) max(14px, calc(24px * var(--k)))
+    max(16px, calc(40px * var(--k))) max(16px, calc(37px * var(--k)));
+  background: rgba(236, 238, 240, 0.58);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  z-index: 15;
+}
+
+.mons-hint {
+  position: absolute;
+  left: max(16px, calc(40px * var(--k)));
+  bottom: max(16px, calc(55px * var(--k)));
+  width: max-content;
+  min-width: min(calc(100vw - 32px), calc(418px * var(--k)));
+  max-width: calc(100vw - 32px);
+  background: var(--panel);
+  color: #e9eaec;
+  padding: max(10px, calc(20px * var(--k))) max(14px, calc(20px * var(--k)))
+    max(10px, calc(20px * var(--k))) max(34px, calc(56px * var(--k)));
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+  z-index: 15;
+}
+
+.mons-hint-hatch {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  width: max(8px, calc(12px * var(--k)));
+  background: repeating-linear-gradient(
+    -45deg,
+    #e9eaec 0 2px,
+    transparent 2px 5px
+  );
+}
+
+/* Tier S: Short landscape */
+.mons-hero[data-tier="S"] .mons-card {
+  right: auto;
+  bottom: auto;
+  left: 16px;
+  top: 72px;
+  width: var(--colw);
+  padding: 14px 16px;
+}
+
+.mons-hero[data-tier="S"] .mons-hint {
+  left: 16px;
+  bottom: 14px;
+  min-width: 0;
+  width: var(--colw);
+}
+
+.mons-hero[data-tier="S"] .mons-card h1 {
+  font-size: 16px !important;
+}
+
+/* Tier P: Portrait */
+.mons-hero[data-tier="P"] .mons-card {
+  right: 16px;
+  left: 16px;
+  bottom: auto;
+  top: 74px;
+  width: auto;
+  padding: 14px 16px;
+}
+
+.mons-hero[data-tier="P"] .mons-hint {
+  left: 16px;
+  right: 16px;
+  bottom: auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* Loader */
+.mons-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mons-loader-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #09090a;
+  transition: transform 260ms cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.mons-loader-word {
+  position: relative;
+  z-index: 2;
+  font-family: "Silkscreen", monospace;
+  font-size: clamp(34px, 6vw, 72px);
+  color: #e0313f;
+  letter-spacing: 0.06em;
+  display: flex;
+  user-select: none;
+}
+
+.mons-loader-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #e0313f;
+  transform-origin: 0 50%;
+  z-index: 2;
+}
+
+@keyframes letterFlicker {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+@keyframes sliceEnter {
+  0% { opacity: 0; transform: translateX(var(--sx, 60px)); }
+  60% { opacity: 1; transform: translateX(calc(var(--sx, 60px) * -0.25)); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.mons-slice-anim {
+  animation: sliceEnter 360ms steps(5) both;
+}
