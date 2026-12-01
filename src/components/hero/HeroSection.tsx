@@ -294,12 +294,12 @@ export function HeroSection() {
 
     if (nextTier !== "L") {
       const avail = Math.max(240, winR - winL - 40);
-      const font = 326 * Math.min(1, avail / 1280);
-      const wmLeft = winL + (winR - winL) / 2 - font * 2.0 - 0.0755 * font;
-      const wmTop = 131 - 0.107 * font;
+      const font = 268 * Math.min(1, avail / 1280);
+      const wmCenter = (winL + winR) / 2;
+      const wmTop = 140 - 0.107 * font;
       setWmStyle({
         fontSize: `${font.toFixed(1)}px`,
-        left: `${wmLeft.toFixed(1)}px`,
+        left: `${wmCenter.toFixed(1)}px`,
         top: `${wmTop.toFixed(1)}px`,
       });
     } else if (hintRef.current) {
